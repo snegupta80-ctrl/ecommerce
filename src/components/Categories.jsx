@@ -30,18 +30,18 @@ const Categories = () => {
   ];
 
   return (
-    <section id="categories" className="py-16 bg-gray-50">
+    <section id="categories" className="py-12 sm:py-16 bg-gray-50">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-12">Shop by Category</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-8 sm:mb-12">Shop by Category</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
           {categories.map((category, index) => (
             <div
               key={index}
-              className="bg-white rounded-3xl shadow-xl overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition duration-300"
+              className="bg-white rounded-3xl shadow-lg sm:shadow-xl overflow-hidden hover:-translate-y-1 hover:shadow-xl sm:hover:shadow-2xl transition duration-300"
             >
-              <img src={category.image} alt={category.name} className="w-full h-48 object-cover" />
-              <div className="p-6 text-center">
-                <h3 className="text-xl font-semibold text-gray-800">{category.name}</h3>
+              <img src={category.image} alt={category.name} className="w-full h-32 sm:h-48 object-cover" />
+              <div className="p-3 sm:p-6 text-center">
+                <h3 className="text-sm sm:text-xl font-semibold text-gray-800">{category.name}</h3>
               </div>
             </div>
           ))}

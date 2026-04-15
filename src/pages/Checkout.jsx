@@ -23,12 +23,12 @@ const Checkout = () => {
 
   if (cart.length === 0) {
     return (
-      <section className="min-h-screen bg-white flex items-center justify-center">
+      <section className="min-h-screen bg-white flex items-center justify-center px-4\">
         <div className="text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Your Cart is Empty</h1>
+          <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4">Your Cart is Empty</h1>
           <button
             onClick={() => navigate('/')}
-            className="inline-block bg-gradient-to-r from-pink-500 to-rose-500 text-white px-10 py-3 rounded-full font-semibold hover:opacity-95 transition"
+            className="inline-block bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 sm:px-10 py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base hover:opacity-95 transition"
           >
             Back to Home
           </button>
@@ -59,16 +59,16 @@ const Checkout = () => {
 
   if (orderPlaced) {
     return (
-      <section className="min-h-screen bg-white flex items-center justify-center">
+      <section className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="text-center">
-          <div className="mb-6 text-6xl">✓</div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Order Confirmed!</h1>
-          <p className="text-gray-600 mb-2">Thank you for your purchase</p>
-          <p className="text-gray-600 mb-8">We're preparing your items for shipment</p>
-          <p className="text-pink-600 font-semibold mb-8">Redirecting to home...</p>
+          <div className="mb-6 text-5xl sm:text-6xl">✓</div>
+          <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4">Order Confirmed!</h1>
+          <p className="text-sm sm:text-base text-gray-600 mb-2">Thank you for your purchase</p>
+          <p className="text-sm sm:text-base text-gray-600 mb-8">We're preparing your items for shipment</p>
+          <p className="text-sm sm:text-base text-pink-600 font-semibold mb-8">Redirecting to home...</p>
           <button
             onClick={() => navigate('/')}
-            className="inline-block bg-gradient-to-r from-pink-500 to-rose-500 text-white px-10 py-3 rounded-full font-semibold"
+            className="inline-block bg-gradient-to-r from-pink-500 to-rose-500 text-white px-6 sm:px-10 py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base"
           >
             Go to Home
           </button>
@@ -78,11 +78,11 @@ const Checkout = () => {
   }
 
   return (
-    <section className="min-h-screen bg-white py-16">
-      <div className="container mx-auto px-4">
-        <h1 className="text-4xl font-bold text-gray-900 mb-12">Checkout</h1>
+    <section className="min-h-screen bg-white py-8 sm:py-16 px-4">
+      <div className="container mx-auto">
+        <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-8 sm:mb-12">Checkout</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {/* Checkout Form */}
           <form onSubmit={handlePlaceOrder} className="lg:col-span-2 space-y-8">
             {/* Shipping Information */}

@@ -33,17 +33,17 @@ const ProductDetail = () => {
 
   return (
     <section className="min-h-screen bg-white">
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-4 py-8 sm:py-16">
         <button
           onClick={() => navigate(-1)}
-          className="mb-8 text-pink-600 hover:text-pink-700 font-semibold flex items-center gap-2"
+          className="mb-6 sm:mb-8 text-pink-600 hover:text-pink-700 font-semibold flex items-center gap-2 text-sm sm:text-base"
         >
           ← Back
         </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 mb-12 sm:mb-16">
           {/* Product Image */}
-          <div className="flex items-center justify-center bg-pink-50 rounded-3xl p-8 h-96">
+          <div className="flex items-center justify-center bg-pink-50 rounded-3xl p-4 sm:p-8 h-56 sm:h-96">
             <img
               src={product.image}
               alt={product.name}
@@ -53,17 +53,17 @@ const ProductDetail = () => {
 
           {/* Product Details */}
           <div>
-            <div className="mb-6">
-              <p className="text-pink-600 text-sm font-semibold uppercase tracking-widest mb-2">
+            <div className="mb-6 sm:mb-8">
+              <p className="text-pink-600 text-xs font-semibold uppercase tracking-widest mb-2">
                 {product.category}
               </p>
-              <h1 className="text-4xl font-bold text-gray-900 mb-4">{product.name}</h1>
-              <div className="flex items-center gap-4 mb-6">
+              <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">{product.name}</h1>
+              <div className="flex items-center gap-2 sm:gap-4 mb-4 sm:mb-6">
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
                     <svg
                       key={i}
-                      className={`h-5 w-5 ${
+                      className={`h-4 w-4 sm:h-5 sm:w-5 ${
                         i < Math.floor(product.rating) ? 'text-yellow-400' : 'text-gray-300'
                       }`}
                       fill="currentColor"
@@ -73,44 +73,44 @@ const ProductDetail = () => {
                     </svg>
                   ))}
                 </div>
-                <span className="text-gray-600">
+                <span className="text-sm sm:text-base text-gray-600">
                   {product.rating} ({product.reviews} reviews)
                 </span>
               </div>
-              <p className="text-gray-700 text-lg leading-relaxed mb-8">{product.description}</p>
+              <p className="text-gray-700 text-sm sm:text-lg leading-relaxed mb-6 sm:mb-8">{product.description}</p>
             </div>
 
-            <div className="mb-8 border-y border-gray-200 py-6">
-              <p className="text-5xl font-bold text-pink-600 mb-4">${product.price}</p>
-              <p className="text-gray-600 text-sm">Free shipping on all orders</p>
+            <div className="mb-6 sm:mb-8 border-y border-gray-200 py-4 sm:py-6">
+              <p className="text-3xl sm:text-5xl font-bold text-pink-600 mb-2 sm:mb-4">${product.price}</p>
+              <p className="text-gray-600 text-xs sm:text-sm">Free shipping on all orders</p>
             </div>
 
             {/* Quantity & Actions */}
-            <div className="flex items-center gap-4 mb-8">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
               <div className="flex items-center border border-gray-300 rounded-full">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-4 py-2 text-gray-600 hover:bg-pink-50"
+                  className="px-3 sm:px-4 py-2 text-gray-600 hover:bg-pink-50 text-sm sm:text-base"
                 >
                   −
                 </button>
-                <span className="px-6 py-2 font-semibold">{quantity}</span>
+                <span className="px-4 sm:px-6 py-2 font-semibold text-sm sm:text-base">{quantity}</span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="px-4 py-2 text-gray-600 hover:bg-pink-50"
+                  className="px-3 sm:px-4 py-2 text-gray-600 hover:bg-pink-50 text-sm sm:text-base"
                 >
                   +
                 </button>
               </div>
               <button
                 onClick={handleAddToCart}
-                className="flex-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white py-3 rounded-full font-semibold hover:opacity-95 transition duration-300"
+                className="flex-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base hover:opacity-95 transition duration-300"
               >
                 Add to Cart
               </button>
               <button
                 onClick={() => toggleWishlist(product)}
-                className={`px-6 py-3 rounded-full font-semibold transition duration-300 ${
+                className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full font-semibold transition duration-300 text-sm sm:text-base ${
                   inWishlist
                     ? 'bg-pink-100 text-pink-600 border border-pink-200'
                     : 'bg-gray-100 text-gray-600 border border-gray-200 hover:border-pink-200'
@@ -121,9 +121,9 @@ const ProductDetail = () => {
             </div>
 
             {/* Product Details */}
-            <div className="bg-pink-50 rounded-2xl p-6 mb-8">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">Product Details</h3>
-              <p className="text-gray-700 whitespace-pre-line text-sm leading-relaxed">
+            <div className="bg-pink-50 rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
+              <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Product Details</h3>
+              <p className="text-gray-700 whitespace-pre-line text-xs sm:text-sm leading-relaxed">
                 {product.details}
               </p>
             </div>
@@ -131,11 +131,11 @@ const ProductDetail = () => {
         </div>
 
         {/* Reviews Section */}
-        <div className="border-t border-gray-200 pt-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-12">Customer Reviews</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="border-t border-gray-200 pt-8 sm:pt-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8 sm:mb-12">Customer Reviews</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {reviews.map((review, idx) => (
-              <div key={idx} className="bg-pink-50 rounded-2xl p-6 border border-pink-100">
+              <div key={idx} className="bg-pink-50 rounded-2xl p-4 sm:p-6 border border-pink-100">
                 <div className="flex items-center gap-2 mb-3">
                   {[...Array(5)].map((_, i) => (
                     <svg
@@ -150,8 +150,8 @@ const ProductDetail = () => {
                     </svg>
                   ))}
                 </div>
-                <p className="font-semibold text-gray-900 mb-2">{review.name}</p>
-                <p className="text-gray-700 text-sm leading-relaxed">{review.text}</p>
+                <p className="font-semibold text-sm sm:text-base text-gray-900 mb-2">{review.name}</p>
+                <p className="text-gray-700 text-xs sm:text-sm leading-relaxed">{review.text}</p>
               </div>
             ))}
           </div>

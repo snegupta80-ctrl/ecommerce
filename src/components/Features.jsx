@@ -50,26 +50,26 @@ const features = [
 
 const Features = () => {
   return (
-    <section className="py-16 bg-pink-50">
+    <section className="py-12 sm:py-16 bg-pink-50">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <p className="text-pink-500 uppercase tracking-[0.35em] text-sm font-semibold mb-2">Why Shop With Rose</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Cute perks for easy shopping</h2>
-          <p className="text-pink-600 mt-4 max-w-2xl mx-auto">
+        <div className="text-center mb-8 sm:mb-12">
+          <p className="text-pink-500 uppercase tracking-[0.35em] text-xs sm:text-sm font-semibold mb-2">Why Shop With Rose</p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">Cute perks for easy shopping</h2>
+          <p className="text-pink-600 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base">
             Soft, welcoming support and secure service from checkout to delivery.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="bg-white border border-pink-100 rounded-[32px] p-8 shadow-[0_18px_60px_-35px_rgba(236,72,153,0.45)] hover:-translate-y-1 hover:shadow-[0_20px_70px_-40px_rgba(236,72,153,0.35)] transition-transform duration-300"
+              className="bg-white border border-pink-100 rounded-[32px] p-5 sm:p-8 shadow-[0_18px_60px_-35px_rgba(236,72,153,0.45)] hover:-translate-y-1 hover:shadow-[0_20px_70px_-40px_rgba(236,72,153,0.35)] transition-transform duration-300"
             >
-              <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-full bg-pink-100 shadow-sm">
+              <div className="mb-4 sm:mb-6 inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-pink-100 shadow-sm">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">{feature.title}</h3>
-              <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+              <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2 sm:mb-3">{feature.title}</h3>
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{feature.description}</p>
             </div>
           ))}
         </div>

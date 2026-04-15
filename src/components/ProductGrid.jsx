@@ -13,10 +13,10 @@ const ProductGrid = () => {
   };
 
   return (
-    <section className="py-16">
+    <section className="py-8 sm:py-16">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-12">Featured Products</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-8 sm:mb-12">Featured Products</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
           {products.map((product) => {
             const inWishlist = isInWishlist(product.id);
             return (
@@ -25,7 +25,7 @@ const ProductGrid = () => {
                 className="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition duration-300 group"
               >
                 {/* Image Container */}
-                <div className="relative h-64 bg-pink-50 overflow-hidden rounded-t-3xl">
+                <div className="relative h-48 sm:h-64 bg-pink-50 overflow-hidden rounded-t-3xl">
                   <img
                     src={product.image}
                     alt={product.name}
@@ -36,7 +36,7 @@ const ProductGrid = () => {
                     onClick={() => setLocalQuickView(product)}
                     className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-40 transition duration-300 opacity-0 group-hover:opacity-100"
                   >
-                    <span className="bg-white text-gray-900 px-6 py-2 rounded-full font-semibold">
+                    <span className="bg-white text-gray-900 px-6 py-2 rounded-full font-semibold text-sm sm:text-base">
                       Quick View
                     </span>
                   </button>
@@ -52,13 +52,13 @@ const ProductGrid = () => {
                 </div>
 
                 {/* Content */}
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <p className="text-pink-600 text-xs font-semibold uppercase tracking-widest mb-2">
                     {product.category}
                   </p>
                   <Link
                     to={`/product/${product.id}`}
-                    className="text-xl font-semibold text-gray-800 mb-2 hover:text-pink-600 transition block truncate"
+                    className="text-base sm:text-xl font-semibold text-gray-800 mb-2 hover:text-pink-600 transition block truncate"
                   >
                     {product.name}
                   </Link>
@@ -77,10 +77,10 @@ const ProductGrid = () => {
                     ))}
                     <span className="text-xs text-gray-600">({product.reviews})</span>
                   </div>
-                  <p className="text-pink-600 font-bold text-lg mb-5">${product.price}</p>
+                  <p className="text-pink-600 font-bold text-base sm:text-lg mb-4 sm:mb-5">${product.price}</p>
                   <button
                     onClick={() => handleAddToCart(product)}
-                    className="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white py-3 rounded-full font-semibold hover:opacity-95 transition duration-300"
+                    className="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base hover:opacity-95 transition duration-300"
                   >
                     Add to Cart
                   </button>
