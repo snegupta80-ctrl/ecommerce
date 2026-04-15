@@ -14,6 +14,7 @@ const Header = () => {
         <nav className="hidden md:flex space-x-6">
           <Link to="/" className="text-gray-700 hover:text-pink-600 transition">Home</Link>
           <Link to="/shop" className="text-gray-700 hover:text-pink-600 transition">Shop</Link>
+          <a href="#categories" className="text-gray-700 hover:text-pink-600 transition">Categories</a>
           <Link to="/about" className="text-gray-700 hover:text-pink-600 transition">About</Link>
           <Link to="/contact" className="text-gray-700 hover:text-pink-600 transition">Contact</Link>
         </nav>
