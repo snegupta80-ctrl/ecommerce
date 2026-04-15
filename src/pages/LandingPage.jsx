@@ -4,6 +4,8 @@ import Features from '../components/Features';
 import Categories from '../components/Categories';
 import ProductGrid from '../components/ProductGrid';
 import Gallery from '../components/Gallery';
+import Testimonials from '../components/Testimonials';
+import BottomFeatures from '../components/BottomFeatures';
 
 const LandingPage = () => {
   return (
@@ -13,6 +15,8 @@ const LandingPage = () => {
       <Categories />
       <ProductGrid />
       <Gallery />
+      <Testimonials />
+      <BottomFeatures />
     </div>
   );
 };

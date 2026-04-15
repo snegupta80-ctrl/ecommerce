@@ -1,91 +1,110 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useProducts } from '../context/ProductContext';
+import QuickViewModal from './QuickViewModal';
 
 const ProductGrid = () => {
-  const products = [
-    {
-      id: 1,
-      name: 'Accessories Charm Bracelet',
-      price: '$49.99',
-      image:
-        'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 2,
-      name: 'Makeup Glow Palette',
-      price: '$39.99',
-      image:
-        'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 3,
-      name: 'Clothing Silk Dress',
-      price: '$119.99',
-      image:
-        'https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 4,
-      name: 'Skincare Hydration Serum',
-      price: '$59.99',
-      image:
-        'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 5,
-      name: 'Accessories Rose Earrings',
-      price: '$29.99',
-      image:
-        'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 6,
-      name: 'Makeup Velvet Lipstick',
-      price: '$24.99',
-      image:
-        'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 7,
-      name: 'Clothing Cashmere Sweater',
-      price: '$89.99',
-      image:
-        'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 8,
-      name: 'Skincare Glow Mask',
-      price: '$34.99',
-      image:
-        'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 9,
-      name: 'Accessories Leather Handbag',
-      price: '$149.99',
-      image:
-        'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&q=80',
-    },
-  ];
+  const { products, addToCart, toggleWishlist, isInWishlist, quickViewProduct, setQuickViewProduct } = useProducts();
+  const [localQuickView, setLocalQuickView] = useState(null);
+
+  const handleAddToCart = (product) => {
+    addToCart(product, 1);
+    alert('Added to cart!');
+  };
 
   return (
     <section className="py-16">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-12">Featured Products</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-          {products.map((product) => (
-            <div key={product.id} className="bg-white rounded-3xl shadow-xl overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition duration-300">
-              <img src={product.image} alt={product.name} className="w-full h-64 object-cover" />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-800 mb-3">{product.name}</h3>
-                <p className="text-pink-600 font-bold text-lg mb-5">{product.price}</p>
-                <button className="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white py-3 rounded-full font-semibold hover:opacity-95 transition duration-300">
-                  Add to Cart
-                </button>
+          {products.map((product) => {
+            const inWishlist = isInWishlist(product.id);
+            return (
+              <div
+                key={product.id}
+                className="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition duration-300 group"
+              >
+                {/* Image Container */}
+                <div className="relative h-64 bg-pink-50 overflow-hidden rounded-t-3xl">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition duration-300"
+                  />
+                  {/* Quick View Button */}
+                  <button
+                    onClick={() => setLocalQuickView(product)}
+                    className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 group-hover:bg-opacity-40 transition duration-300 opacity-0 group-hover:opacity-100"
+                  >
+                    <span className="bg-white text-gray-900 px-6 py-2 rounded-full font-semibold">
+                      Quick View
+                    </span>
+                  </button>
+                  {/* Wishlist Button */}
+                  <button
+                    onClick={() => toggleWishlist(product)}
+                    className="absolute top-4 right-4 h-10 w-10 rounded-full bg-white shadow-md flex items-center justify-center hover:scale-110 transition duration-200"
+                  >
+                    <span className={inWishlist ? '❤️' : '🤍'}>
+                      {inWishlist ? '❤️' : '🤍'}
+                    </span>
+                  </button>
+                </div>
+
+                {/* Content */}
+                <div className="p-6">
+                  <p className="text-pink-600 text-xs font-semibold uppercase tracking-widest mb-2">
+                    {product.category}
+                  </p>
+                  <Link
+                    to={`/product/${product.id}`}
+                    className="text-xl font-semibold text-gray-800 mb-2 hover:text-pink-600 transition block truncate"
+                  >
+                    {product.name}
+                  </Link>
+                  <div className="flex items-center gap-2 mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <svg
+                        key={i}
+                        className={`h-4 w-4 ${
+                          i < Math.floor(product.rating) ? 'text-yellow-400' : 'text-gray-300'
+                        }`}
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                    <span className="text-xs text-gray-600">({product.reviews})</span>
+                  </div>
+                  <p className="text-pink-600 font-bold text-lg mb-5">${product.price}</p>
+                  <button
+                    onClick={() => handleAddToCart(product)}
+                    className="w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white py-3 rounded-full font-semibold hover:opacity-95 transition duration-300"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
+
+      {/* Quick View Modal */}
+      {localQuickView && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+          <div className="relative">
+            <button
+              onClick={() => setLocalQuickView(null)}
+              className="absolute -top-10 -right-10 text-white text-3xl hover:text-pink-300"
+            >
+              ✕
+            </button>
+            <QuickViewModal product={localQuickView} />
+          </div>
+        </div>
+      )}
     </section>
   );
 };
